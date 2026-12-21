@@ -9,7 +9,9 @@
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after { content: "+"; flex: none; font: 300 1.7rem/1 var(--mono); color: var(--rim); transition: transform 0.25s; }
 .faq-item[open] summary::after { transform: rotate(45deg); }
-.faq-item summary:hover { color: var(--rim); }
+@media (hover: hover) {
+  .faq-item summary:hover { color: var(--rim); }
+}
 .faq-item summary:focus-visible { outline: 2px solid var(--rim); outline-offset: 2px; }
 .faq-item p { padding: 0 2.5rem 1.4rem 0; line-height: 1.7; color: rgb(255 255 255 / 0.72); }
 .faq-foot { margin-top: 3rem; }

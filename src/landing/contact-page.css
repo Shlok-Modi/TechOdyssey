@@ -11,7 +11,7 @@
 .ct-field select,
 .ct-field textarea {
   width: 100%; min-height: 3rem; padding: 0.85rem 1rem;
-  font: 400 0.98rem/1.45 var(--disp); color: #f2f4f5;
+  font: 400 max(1rem, 16px)/1.45 var(--disp); color: #f2f4f5;
   background: rgb(14 16 20 / 0.9); border: 1px solid rgb(255 255 255 / 0.16);
   border-radius: 0; transition: border-color 0.2s, background 0.2s;
 }
@@ -79,4 +79,5 @@
 @media (max-width: 640px) {
   .ct-row { grid-template-columns: 1fr; }
   .ct-submit { width: 100%; }
+  .ct-copy, .ct-socials a { min-height: 44px; padding-inline: 0.9rem; }
 }

@@ -212,10 +212,12 @@ export default function Landing() {
   useEffect(() => {
     const last = { sync: -1, core: "", accent: "", fade: -1, videoOpacity: -1, rift: -1, gauntlet: -1, dim: -1 }
     // Seek only when the frame actually changes and the previous seek has landed.
+    // Slightly coarser step on mobile/lite devices halves hardware decoder pressure.
+    const seekStep = lite ? 1 / 30 : 1 / 60
     const scrub = (video: HTMLVideoElement | null, target: number) => {
       if (!video || video.readyState < 1 || !video.duration || video.seeking) return
       const t = Math.min(Math.max(target, 0), video.duration - 1 / 30)
-      if (Math.abs(video.currentTime - t) > 1 / 60) video.currentTime = t
+      if (Math.abs(video.currentTime - t) > seekStep) video.currentTime = t
     }
     // Scroll length of each act, so the clip plays at an even pace across them.
     const span = { a2: 1, a3: 1, a4: 1, coveredAt: Infinity }
@@ -316,6 +318,7 @@ export default function Landing() {
   }
 
   const tilt = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse") return // prevent touch taps/swipes from leaving cards stuck tilted
     if ((e.target as HTMLElement).closest("a")) return // keep the card still under the pointer so clicks land
     const el = e.currentTarget
     const r = el.getBoundingClientRect()

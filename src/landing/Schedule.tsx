@@ -9,6 +9,13 @@ export default function Schedule() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const day = schedule[active]
 
+  const selectDay = (i: number) => {
+    setActive(i)
+    if (matchMedia("(max-width: 900px)").matches) {
+      tabs.current[i]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })
+    }
+  }
+
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
     let next = active
@@ -17,7 +24,7 @@ export default function Schedule() {
     else if (e.key === "End") next = schedule.length - 1
     else return
     e.preventDefault()
-    setActive(next)
+    selectDay(next)
     tabs.current[next]?.focus()
   }
 
@@ -53,7 +60,7 @@ export default function Schedule() {
               aria-controls={`lx-day-panel-${d.day}`}
               tabIndex={i === active ? 0 : -1}
               className="lx-day"
-              onClick={() => setActive(i)}
+              onClick={() => selectDay(i)}
             >
               <span>Day {String(d.day).padStart(2, "0")}</span>
               <b>{d.weekday}</b>

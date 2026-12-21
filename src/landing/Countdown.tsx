@@ -43,11 +43,13 @@ export default function Countdown({ reduced }: { reduced: boolean }) {
 
   return (
     <section ref={section} id="countdown" className="lx-countdown" aria-labelledby="lx-countdown-title">
-      {reduced ? (
-        <img className="lx-countdown-poster" src={mediaAssets.throne.poster} alt="" />
-      ) : (
-        <video ref={video} src={throneSrc()} poster={mediaAssets.throne.poster} muted loop playsInline preload="metadata" aria-hidden="true" />
-      )}
+      <div className="lx-countdown-media" aria-hidden="true">
+        {reduced ? (
+          <img className="lx-countdown-poster" src={mediaAssets.throne.poster} alt="" />
+        ) : (
+          <video ref={video} src={throneSrc()} poster={mediaAssets.throne.poster} muted loop playsInline preload="metadata" aria-hidden="true" />
+        )}
+      </div>
       <div className="lx-countdown-head">
         <div>
           <p className="lx-label">T-MINUS // THE DOOMSDAY CLOCK</p>
