@@ -115,7 +115,7 @@ export default function ArenaPage() {
                 <span className="sr-only">(opens Google Form)</span>
               </a>
             ) : (
-              <span className="ap-cta is-soon">Registration opens soon</span>
+              <span className="ap-cta is-soon">Registration coming soon</span>
             )}
           </aside>
         </div>

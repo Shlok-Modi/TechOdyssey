@@ -60,7 +60,7 @@ export const arenas: Arena[] = [
     team: "2 members",
     description:
       "Fuse a random tech domain with a real-life problem, build a business idea around it, and pitch it to the sharks.",
-    form: "https://forms.gle/ftt5BGWgahKbfGjK7",
+    form: "",
     image: `${D}/cards/cover-pitch.webp`,
     rim: GREEN,
   },
@@ -99,7 +99,7 @@ export const arenas: Arena[] = [
     team: "3–4 members · First 25 teams",
     description:
       "A tech-themed hunt across campus: crack riddles, decode clues, and race through every checkpoint first.",
-    form: "https://forms.gle/4hUpDbZqg9mBGUWq5",
+    form: "",
     image: `${D}/cards/cover-hunt.webp`,
     rim: GOLD,
   },
@@ -112,7 +112,7 @@ export const arenas: Arena[] = [
     team: "4 members · At least 1 woman",
     description:
       "A 12-hour overnight build. Take the announced theme and ship a working solution for your branch before dawn.",
-    form: "https://forms.gle/Zj785DGotSsTa8A19",
+    form: "",
     image: `${D}/cards/cover-hackathon.webp`,
     rim: GREEN,
   },

@@ -487,7 +487,7 @@ export default function Landing() {
                           <span className="sr-only">for {arena.name} (opens Google Form)</span>
                         </a>
                       ) : (
-                        <span className="lx-arena-link is-soon">Registration opens soon</span>
+                        <span className="lx-arena-link is-soon">Registration coming soon</span>
                       )}
                     </div>
                   </div>

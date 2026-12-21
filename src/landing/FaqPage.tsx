@@ -32,7 +32,7 @@ const groups: Group[] = [
   {
     title: "Registration",
     items: [
-      { q: "How do I register?", a: "Registration opens soon. Once it does, each event page will show a Register button. Until then it reads \"Registration opens soon\"." },
+      { q: "How do I register?", a: "Registration is coming soon. Once it opens, each event page will show a Register button. Until then it reads \"Registration coming soon\"." },
       { q: "Is there a registration fee?", a: `Fee details, if any, ${TBA}.` },
       { q: "Can I change or cancel my registration?", a: "Cancellation and changes will be handled through the registration system once it opens. You will be told how at that point." },
     ],
