@@ -1,0 +1,48 @@
+@theme {
+  --color-brand-surface: #27090d;
+  --color-brand-surfaceDim: #200508;
+  --color-brand-surfaceBright: #3d1016;
+  --color-brand-card: #2f0c11;
+  --color-brand-cardBorder: #4a171e;
+  --color-brand-accent: #ebb65b;
+  --color-brand-accentHover: #f5c97a;
+  --color-brand-crimson: #e63946;
+  --color-brand-textMuted: #d19ca3;
+}
+
+/* Only the presentation shell is adapted; the original animation is unchanged. */
+.background-host { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.background-host .experience, .background-host .scroll-space { height: 100%; }
+.background-host .stage { position: absolute; inset: 0; height: 100%; }
+.background-host .navbar,
+.background-host .loading-screen,
+.background-host .skip-link,
+.background-host .scene,
+.background-host .hero-side-note,
+.background-host .right-rail,
+.background-host .bottom-hud,
+.background-host .chapter-bar,
+.background-host .bottom-credit { display: none !important; }
+
+.tech-site {
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+.tech-site section[id], .tech-site main { scroll-margin-top: 100px; }
+.grid-glow { background-image: radial-gradient(circle at 50% 0%, rgb(235 182 91 / 12%) 0%, rgb(39 9 13 / 0%) 70%); }
+.tech-skip-link { position: fixed; left: 20px; top: -100px; z-index: 100; padding: 12px 18px; background: #ebb65b; color: #200508; }
+.tech-skip-link:focus { top: 20px; }
+.tech-site :is(a, button):focus-visible { outline-color: #ebb65b; }
+
+@media (max-width: 639px) {
+  .tech-site .header-register { display: none; }
+  .tech-site header > div { padding-inline: 20px; }
+  .tech-site #top .grid > div { padding: 18px; }
+  .tech-site #top .grid > div > .text-3xl { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

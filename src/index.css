@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+@import './app/cinematic.css';
+
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 800; font-display: swap; src: url('/fonts/barlow-condensed-800.ttf') format('truetype'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/fonts/space-grotesk-latin.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2'); }
+
+@theme {
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-emerald-glow: #a5deb1;
+}
+
+@layer base {
+  html { background: #080b0a; color: #edece6; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #48644b #080b0a; }
+  body { font-family: 'Space Grotesk', sans-serif; -webkit-font-smoothing: antialiased; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  a, button, input { outline-offset: 5px; }
+  :focus-visible { outline: 1px solid #a5deb1; }
+  ::selection { background: #a5deb1; color: #080b0a; }
+}

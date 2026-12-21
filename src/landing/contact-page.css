@@ -1,0 +1,82 @@
+.ct-hero-copy p.ap-lead { margin-top: 1rem; max-width: 42rem; }
+
+.ct-form { display: grid; gap: 1.35rem; margin-top: 1.25rem; }
+.ct-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem; }
+.ct-field { display: grid; gap: 0.55rem; }
+.ct-field label {
+  font: 500 0.62rem/1 var(--mono); letter-spacing: 0.24em; text-transform: uppercase;
+  color: rgb(255 255 255 / 0.65);
+}
+.ct-field input,
+.ct-field select,
+.ct-field textarea {
+  width: 100%; min-height: 3rem; padding: 0.85rem 1rem;
+  font: 400 0.98rem/1.45 var(--disp); color: #f2f4f5;
+  background: rgb(14 16 20 / 0.9); border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 0; transition: border-color 0.2s, background 0.2s;
+}
+.ct-field textarea { min-height: 9.5rem; resize: vertical; }
+.ct-field select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--rim) 50%), linear-gradient(135deg, var(--rim) 50%, transparent 50%);
+  background-position: calc(100% - 1.15rem) 50%, calc(100% - 0.8rem) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 2.5rem;
+}
+.ct-field select option { background: #0e1014; color: #f2f4f5; }
+.ct-field input::placeholder,
+.ct-field textarea::placeholder { color: rgb(255 255 255 / 0.3); }
+.ct-field input:focus-visible,
+.ct-field select:focus-visible,
+.ct-field textarea:focus-visible { outline: 1px solid var(--rim); border-color: var(--rim); }
+
+.ct-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.ct-submit {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 3.4rem; padding: 0 1.6rem; border: 0;
+  font: 700 0.78rem/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase;
+  background: var(--rim); color: #050608; transition: filter 0.2s, transform 0.2s;
+}
+.ct-submit:hover { filter: brightness(1.08); }
+.ct-submit:active { transform: translateY(1px); }
+
+.ct-feedback {
+  display: flex; align-items: flex-start; gap: 0.75rem; padding: 1rem 1.15rem;
+  border: 1px solid color-mix(in srgb, var(--rim) 45%, transparent);
+  background: color-mix(in srgb, var(--rim) 8%, transparent);
+  color: rgb(255 255 255 / 0.88); font-size: 0.94rem; line-height: 1.55;
+}
+.ct-feedback svg { flex: none; margin-top: 0.15rem; color: var(--rim); }
+
+.ct-email-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.ct-email-link { color: #f2f4f5; text-decoration: none; word-break: break-word; border-bottom: 1px solid rgb(255 255 255 / 0.25); transition: color 0.2s, border-color 0.2s; }
+.ct-email-link:hover { color: var(--rim); border-color: var(--rim); }
+
+.ct-copy {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.65rem; min-height: 32px;
+  font: 500 0.6rem/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgb(255 255 255 / 0.75); background: transparent; border: 1px solid rgb(255 255 255 / 0.2);
+  transition: border-color 0.2s, color 0.2s;
+}
+.ct-copy:hover { border-color: var(--rim); color: var(--rim); }
+
+.ct-socials { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+.ct-socials a {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.75rem; min-height: 38px;
+  font: 500 0.64rem/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgb(255 255 255 / 0.8); text-decoration: none;
+  border: 1px solid rgb(255 255 255 / 0.16); transition: border-color 0.2s, color 0.2s;
+}
+.ct-socials a:hover { border-color: var(--rim); color: var(--rim); }
+
+.ct-faq-cta {
+  background: transparent; color: rgb(255 255 255 / 0.82); border: 1px solid rgb(255 255 255 / 0.22);
+  transition: border-color 0.2s, color 0.2s;
+}
+.ct-faq-cta:hover { border-color: var(--rim); color: var(--rim); }
+
+@media (max-width: 640px) {
+  .ct-row { grid-template-columns: 1fr; }
+  .ct-submit { width: 100%; }
+}
