@@ -83,14 +83,26 @@ export const mediaAssets = {
   fallback: `${D}/doom-mask.jpg`,
 }
 
-/** True on phones / narrow viewports — used to serve lighter media. */
+/** True on phones / narrow viewports — used only when the device asks to save data. */
 export function isCompact() {
   return typeof matchMedia !== "undefined" && matchMedia("(max-width: 820px)").matches
 }
 
-/** Resolves the file to load for a manifest item on this device. */
+/** True only when the browser signals Data Saver or a slow cellular link (2G/3G). */
+function isConstrainedNetwork() {
+  if (typeof navigator === "undefined") return false
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+  if (!conn) return false
+  return Boolean(conn.saveData || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g" || conn.effectiveType === "3g")
+}
+
+/**
+ * Resolves the file to load for a manifest item.
+ * Modern phones have 2x–3x high-DPI screens, so we serve the full graded master by default
+ * and only fall back to the smaller mobile transcodes on Data Saver / slow networks.
+ */
 export function mediaSrc(item: { src: string; srcMobile?: string }) {
-  return isCompact() && item.srcMobile ? item.srcMobile : item.src
+  return isCompact() && isConstrainedNetwork() && item.srcMobile ? item.srcMobile : item.src
 }
 
 /** Picks the throne clip resolution for the current viewport. */
