@@ -621,6 +621,27 @@ a.lx-arena-link:hover { background: var(--rim); color: #050608; }
   .lx-sidenav-item span { font-size: 0.56rem; letter-spacing: 0.04em; line-height: 1; }
   .lx-legal-social a { width: 44px; height: 44px; }
   .lx-boot-core { padding: 1.5rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom)); }
+  .lx-boot-bg {
+    inset: max(0.75rem, env(safe-area-inset-top)) 0 auto;
+    height: auto; aspect-ratio: 1 / 0.92; max-height: 54svh;
+    object-position: 48% 12%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%), linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%), linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .lx-veil {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: max(1rem, env(safe-area-inset-top)) 0 max(2rem, calc(env(safe-area-inset-bottom) + 1rem));
+  }
+  .lx-veil video {
+    height: auto; aspect-ratio: 1 / 0.92; max-height: 60svh;
+    object-position: 48% 12%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 76%, transparent 100%), linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 76%, transparent 100%), linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-composite: intersect;
+  }
   .lx-act-1 .lx-sticky { padding-bottom: calc(5rem + var(--lx-dock)); }
   .lx-arena-stage { padding-bottom: calc(1rem + var(--lx-dock)); }
   .lx-arena-tilt { height: min(50svh, 25rem); }

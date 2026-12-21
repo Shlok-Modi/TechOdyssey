@@ -393,7 +393,6 @@ export default function Landing() {
               )}
             </div>
             <span className="lx-coord lx-coord-bl" aria-hidden="true">LATVERIA // SIGNAL 07</span>
-            <span className="lx-coord lx-coord-br" aria-hidden="true">EDITION 2027</span>
 
             <div className="lx-hero-inner">
               <p className="lx-hero-eyebrow">

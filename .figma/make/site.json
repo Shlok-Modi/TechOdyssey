@@ -2,7 +2,10 @@
   "title": "TECH ODYSSEY 2027 — Enter the Multiverse",
   "description": "One universe. Infinite possibilities. Explore technical missions, hands-on training, and extraordinary ideas at Tech Odyssey, NIT Delhi.",
   "robots": {
-    "index": false
+    "index": true
+  },
+  "openGraph": {
+    "image": "https://tech-odyssey.vercel.app/media/doom/doom-throne-poster.jpg"
   },
   "accessibility": {
     "addBypassLinks": false,
