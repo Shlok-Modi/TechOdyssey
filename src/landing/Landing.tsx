@@ -45,6 +45,7 @@ export default function Landing() {
   const [assets, setAssets] = useState(false)
   const [booted, setBooted] = useState(false)
   const lenis = useRef<Lenis | null>(null)
+  const headerRef = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const hud = {
     sync: useRef<HTMLSpanElement>(null),
@@ -210,7 +211,7 @@ export default function Landing() {
 
   // ---- HUD readouts (direct DOM writes, no React renders) -------------
   useEffect(() => {
-    const last = { sync: -1, core: "", accent: "", fade: -1, videoOpacity: -1, rift: -1, gauntlet: -1, dim: -1 }
+    const last = { sync: -1, core: "", accent: "", fade: -1, videoOpacity: -1, rift: -1, gauntlet: -1, dim: -1, scrim: false }
     // Seek only when the frame actually changes and the previous seek has landed.
     // Slightly coarser step on mobile/lite devices halves hardware decoder pressure.
     const seekStep = lite ? 1 / 30 : 1 / 60
@@ -220,7 +221,7 @@ export default function Landing() {
       if (Math.abs(video.currentTime - t) > seekStep) video.currentTime = t
     }
     // Scroll length of each act, so the clip plays at an even pace across them.
-    const span = { a2: 1, a3: 1, a4: 1, coveredAt: Infinity }
+    const span = { a2: 1, a3: 1, a4: 1, coveredAt: Infinity, scheduleTop: Infinity, scheduleBottom: 0, headerH: 88 }
     const measure = () => {
       const len = (id: string) => Math.max(1, (document.querySelector<HTMLElement>(id)?.offsetHeight ?? 0) - innerHeight)
       span.a2 = len("#act-2")
@@ -229,9 +230,16 @@ export default function Landing() {
       // past this point the opaque schedule/countdown cover the fixed clip layers
       const act4 = document.querySelector<HTMLElement>("#act-4")
       span.coveredAt = act4 ? act4.offsetTop + act4.offsetHeight : Infinity
+      const sched = document.querySelector<HTMLElement>("#schedule")
+      span.scheduleTop = sched ? sched.offsetTop : Infinity
+      span.scheduleBottom = sched ? sched.offsetTop + sched.offsetHeight : 0
+      span.headerH = headerRef.current?.offsetHeight ?? 88
     }
     measure()
     ScrollTrigger.addEventListener("refresh", measure)
+    const schedEl = document.querySelector<HTMLElement>("#schedule")
+    const ro = schedEl && typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null
+    if (ro && schedEl) ro.observe(schedEl)
     const tick = () => {
       // Rift → summit backdrop: dissolves in from the gauntlet shot, then scrubs across
       // Acts II–IV (weighted by their scroll length).
@@ -303,11 +311,18 @@ export default function Landing() {
         hud.core.current.textContent = core
       }
       hud.readout.current?.classList.toggle("is-hidden", journey.a3 > 0.97)
+      // Show the header shade only while scrollable schedule content passes underneath it.
+      const scrim = scrollY >= span.scheduleTop - 4 && scrollY < span.scheduleBottom - span.headerH
+      if (scrim !== last.scrim) {
+        last.scrim = scrim
+        headerRef.current?.classList.toggle("is-scrimmed", scrim)
+      }
     }
     gsap.ticker.add(tick)
     return () => {
       gsap.ticker.remove(tick)
       ScrollTrigger.removeEventListener("refresh", measure)
+      ro?.disconnect()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -356,7 +371,7 @@ export default function Landing() {
       {!booted && <Preloader motion={motion} reduced={reduced} onAssets={() => setAssets(true)} onDone={() => setBooted(true)} />}
 
       {/* ---------- fixed HUD ---------- */}
-      <header className="lx-header">
+      <header ref={headerRef} className="lx-header">
         <a href="#act-1" className="lx-brand" onClick={(e) => (e.preventDefault(), goTo("#act-1"))} aria-label="UpVision — back to top">
           <img className="lx-brand-mark" src="/logo.png" alt="" width={40} height={40} />
           <span>UPVISION</span>
