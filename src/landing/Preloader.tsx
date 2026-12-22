@@ -76,7 +76,7 @@ export default function Preloader({ motion, reduced, onAssets, onDone }: Props) 
   }, [])
 
   return (
-    <div ref={root} className="lx-preloader" role="status" aria-live="polite" aria-label="Loading Tech Odyssey">
+    <div ref={root} className="lx-preloader" role="status" aria-live="polite" aria-label="Loading Tech Odyssey 3.0">
       <div className="lx-shutter lx-shutter-top" />
       <div className="lx-shutter lx-shutter-bottom" />
       <video
@@ -103,7 +103,7 @@ export default function Preloader({ motion, reduced, onAssets, onDone }: Props) 
           </div>
         </div>
         <div className="lx-boot-log">
-          <p className="lx-boot-brand">UPVISION // TECH ODYSSEY</p>
+          <p className="lx-boot-brand">UPVISION // TECH ODYSSEY 3.0</p>
           <ul>
             {BOOT.slice(0, lines).map((line, i) => (
               <li key={line}>

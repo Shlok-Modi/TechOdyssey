@@ -15,7 +15,7 @@ const groups: Group[] = [
   {
     title: "The festival",
     items: [
-      { q: "What is Tech Odyssey?", a: "Tech Odyssey is the annual tech fest of NIT Delhi, organised by UpVision. It brings together students, industry professionals and academicians for six days of technical and non-technical events, built to enhance learning, showcase talent and foster creativity." },
+      { q: "What is Tech Odyssey 3.0?", a: "Tech Odyssey 3.0 is the annual tech fest of NIT Delhi, organised by UpVision. It brings together students, industry professionals and academicians for six days of technical and non-technical events, built to enhance learning, showcase talent and foster creativity." },
       { q: "When and where is it happening?", a: `The festival begins on ${EVENT_DATE_LABEL} and runs for six days at NIT Delhi. The day-wise programme is on the home page under Schedule.` },
       { q: "Are the timings final?", a: "Not yet. The programme is tentative and individual timings may change. Final details will be announced before the festival." },
     ],
@@ -52,7 +52,7 @@ export default function FaqPage() {
     document.documentElement.classList.add("ap-root")
     window.scrollTo(0, 0)
     const prev = document.title
-    document.title = "FAQ · Tech Odyssey 2027"
+    document.title = "FAQ · Tech Odyssey 3.0"
     return () => {
       document.documentElement.classList.remove("ap-root")
       document.title = prev
@@ -62,7 +62,7 @@ export default function FaqPage() {
   return (
     <div className="ap faq" style={{ "--rim": "#00ff66" } as React.CSSProperties}>
       <header className="ap-bar">
-        <Link to="/" className="ap-brand" aria-label="Back to Tech Odyssey">
+        <Link to="/" className="ap-brand" aria-label="Back to Tech Odyssey 3.0">
           <img src="/logo.png" alt="" width={40} height={40} />
           <span>UPVISION</span>
         </Link>
@@ -74,7 +74,7 @@ export default function FaqPage() {
       <section className="ap-hero faq-hero">
         <div className="ap-hero-fade" aria-hidden="true" />
         <div className="ap-hero-copy">
-          <p className="ap-kicker">TECH ODYSSEY 2027 · HELP</p>
+          <p className="ap-kicker">TECH ODYSSEY 3.0 · HELP</p>
           <h1>Frequently asked questions</h1>
         </div>
       </section>

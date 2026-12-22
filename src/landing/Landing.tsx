@@ -12,6 +12,7 @@ import { mediaAssets } from "../config/mediaAssets"
 import Countdown from "./Countdown"
 import Preloader from "./Preloader"
 import Schedule from "./Schedule"
+import Sponsors from "./Sponsors"
 import SideNav, { SocialIcons } from "./SideNav"
 import { clipUrl } from "./assets"
 import { clamp, journey, overall, smooth } from "./store"
@@ -231,8 +232,9 @@ export default function Landing() {
       const act4 = document.querySelector<HTMLElement>("#act-4")
       span.coveredAt = act4 ? act4.offsetTop + act4.offsetHeight : Infinity
       const sched = document.querySelector<HTMLElement>("#schedule")
+      const spon = document.querySelector<HTMLElement>("#sponsors")
       span.scheduleTop = sched ? sched.offsetTop : Infinity
-      span.scheduleBottom = sched ? sched.offsetTop + sched.offsetHeight : 0
+      span.scheduleBottom = spon ? spon.offsetTop + spon.offsetHeight : sched ? sched.offsetTop + sched.offsetHeight : 0
       span.headerH = headerRef.current?.offsetHeight ?? 88
     }
     measure()
@@ -413,9 +415,9 @@ export default function Landing() {
               <p className="lx-hero-eyebrow">
                 <i aria-hidden="true" /> UPVISION PRESENTS <i aria-hidden="true" />
               </p>
-              <h1 id="lx-title" className="lx-hero-title" aria-label="Tech Odyssey">
-                {["TECH", "ODYSSEY"].map((word) => (
-                  <span key={word} className="lx-title-word" aria-hidden="true">
+              <h1 id="lx-title" className="lx-hero-title" aria-label="Tech Odyssey 3.0">
+                {["TECH", "ODYSSEY", "3.0"].map((word) => (
+                  <span key={word} className={`lx-title-word${word === "3.0" ? " lx-title-version" : ""}`} aria-hidden="true">
                     {word.split("").map((ch, i) => (
                       <span key={i} className="lx-char">
                         {ch}
@@ -531,12 +533,12 @@ export default function Landing() {
               <div className="lx-cta-wrap">
                 <a href="#act-3" className="lx-cta" data-magnetic data-cursor="init" onClick={(e) => (e.preventDefault(), goTo("#act-3"))}>
                   <span className="lx-cta-glow" aria-hidden="true" />
-                  <span className="lx-cta-text">Register for Tech Odyssey</span>
+                  <span className="lx-cta-text">Register for Tech Odyssey 3.0</span>
                   <ArrowUpRight size={20} aria-hidden="true" />
                 </a>
               </div>
               <dl className="lx-meta">
-                <div><dt>Edition</dt><dd>2027</dd></div>
+                <div><dt>Edition</dt><dd>3.0 · 2027</dd></div>
                 <div><dt>Begins</dt><dd>{EVENT_DATE_LABEL}</dd></div>
                 <div><dt>Venue</dt><dd>NIT Delhi</dd></div>
                 <div><dt>Arenas</dt><dd>{ARENAS.length} competitions</dd></div>
@@ -546,6 +548,7 @@ export default function Landing() {
           </div>
         </section>
         <Schedule />
+        <Sponsors />
         <Countdown reduced={reduced} />
       </main>
 

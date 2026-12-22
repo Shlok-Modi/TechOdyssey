@@ -74,7 +74,7 @@ export default function Countdown({ reduced }: { reduced: boolean }) {
         <p className="lx-countdown-live">The Odyssey has begun</p>
       )}
       <p className="sr-only">
-        {t.ms > 0 ? `${t.days} days, ${t.hours} hours and ${t.minutes} minutes until Tech Odyssey begins on ${EVENT_DATE_LABEL}.` : "Tech Odyssey is live."}
+        {t.ms > 0 ? `${t.days} days, ${t.hours} hours and ${t.minutes} minutes until Tech Odyssey 3.0 begins on ${EVENT_DATE_LABEL}.` : "Tech Odyssey 3.0 is live."}
       </p>
     </section>
   )

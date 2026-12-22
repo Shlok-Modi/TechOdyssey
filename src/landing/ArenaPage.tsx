@@ -31,7 +31,7 @@ export default function ArenaPage() {
   useEffect(() => {
     if (i < 0) return
     const prev = document.title
-    document.title = `${arenas[i].name} · Tech Odyssey 2027`
+    document.title = `${arenas[i].name} · Tech Odyssey 3.0`
     return () => void (document.title = prev)
   }, [i])
 
@@ -54,7 +54,7 @@ export default function ArenaPage() {
   return (
     <div className="ap" style={{ "--rim": arena.rim } as React.CSSProperties}>
       <header className="ap-bar">
-        <Link to="/" className="ap-brand" aria-label="Back to Tech Odyssey">
+        <Link to="/" className="ap-brand" aria-label="Back to Tech Odyssey 3.0">
           <img src="/logo.png" alt="" width={40} height={40} />
           <span>UPVISION</span>
         </Link>

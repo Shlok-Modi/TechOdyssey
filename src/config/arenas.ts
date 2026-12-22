@@ -35,7 +35,7 @@ export const arenas: Arena[] = [
     description:
       "An ICPC-style contest that sharpens problem-solving, logical thinking, coding skill, and teamwork under the clock.",
     form: "",
-    image: `${D}/cards/cover-icpc.webp`,
+    image: `${D}/cards/event-icpc.jpg`,
     rim: CYAN,
   },
   {
@@ -48,7 +48,7 @@ export const arenas: Arena[] = [
     description:
       "Act out or describe tech terms, programming languages, concepts, and gadgets without ever saying their names.",
     form: "",
-    image: `${D}/cards/cover-charades.webp`,
+    image: `${D}/cards/event-charades.jpg`,
     rim: GOLD,
   },
   {
@@ -61,7 +61,7 @@ export const arenas: Arena[] = [
     description:
       "Fuse a random tech domain with a real-life problem, build a business idea around it, and pitch it to the sharks.",
     form: "",
-    image: `${D}/cards/cover-pitch.webp`,
+    image: `${D}/cards/event-pitch.jpg`,
     rim: GREEN,
   },
   {
@@ -74,7 +74,7 @@ export const arenas: Arena[] = [
     description:
       "Ninety seconds for a tech-themed act: poetry, stand-up, a roast of your branch, or parody. Score yourself first — match the judges’ average to win.",
     form: "",
-    image: `${D}/cards/cover-latent.webp`,
+    image: `${D}/cards/event-latent.jpg`,
     rim: GOLD,
   },
   {
@@ -87,7 +87,7 @@ export const arenas: Arena[] = [
     description:
       "Trade virtual stocks with simulated money, read the market’s swings, and finish with the highest portfolio value.",
     form: "",
-    image: `${D}/cards/cover-stocks.webp`,
+    image: `${D}/cards/event-stocks.jpg`,
     rim: CYAN,
   },
   {
@@ -100,7 +100,7 @@ export const arenas: Arena[] = [
     description:
       "A tech-themed hunt across campus: crack riddles, decode clues, and race through every checkpoint first.",
     form: "",
-    image: `${D}/cards/cover-hunt.webp`,
+    image: `${D}/cards/event-hunt.jpg`,
     rim: GOLD,
   },
   {
@@ -113,7 +113,7 @@ export const arenas: Arena[] = [
     description:
       "A 12-hour overnight build. Take the announced theme and ship a working solution for your branch before dawn.",
     form: "",
-    image: `${D}/cards/cover-hackathon.webp`,
+    image: `${D}/cards/event-hackathon.jpg`,
     rim: GREEN,
   },
   {
@@ -125,7 +125,7 @@ export const arenas: Arena[] = [
     team: "Team format TBA",
     description: "A 24-hour hackathon with HackIndia: build an innovative solution around the given theme.",
     form: "",
-    image: `${D}/cards/cover-hackindia.webp`,
+    image: `${D}/cards/event-hackindia.jpg`,
     rim: CYAN,
   },
   {
@@ -138,7 +138,7 @@ export const arenas: Arena[] = [
     description:
       "Capture the Flag: solve cybersecurity challenges and grab the flags first. A beginner CTF workshop runs 10 AM – 12 PM.",
     form: "",
-    image: `${D}/cards/cover-ctf.webp`,
+    image: `${D}/cards/event-ctf.jpg`,
     rim: GREEN,
   },
   {
@@ -151,7 +151,7 @@ export const arenas: Arena[] = [
     description:
       "Two teams argue opposite sides of a tech question — does AI destroy creativity? Judges rule on logic, confidence, and presentation.",
     form: "",
-    image: `${D}/cards/cover-courtroom.webp`,
+    image: `${D}/cards/event-courtroom.jpg`,
     rim: GOLD,
   },
   {
@@ -164,7 +164,7 @@ export const arenas: Arena[] = [
     description:
       "Turn a tech situation into the funniest meme in the time limit using Canva or free AI tools. Judges and the crowd vote.",
     form: "",
-    image: `${D}/cards/cover-memes.webp`,
+    image: `${D}/cards/event-memes.jpg`,
     rim: CYAN,
   },
   {
@@ -177,7 +177,7 @@ export const arenas: Arena[] = [
     description:
       "Emails, sites, messages, and login pages: spot the fakes, call out the red flags. Highest accuracy wins.",
     form: "",
-    image: `${D}/cards/cover-phish.webp`,
+    image: `${D}/cards/event-phish.svg`,
     rim: GREEN,
   },
   {
@@ -189,7 +189,7 @@ export const arenas: Arena[] = [
     team: "Format TBA",
     description: "A competitive e-sports tournament, subject to confirmation.",
     form: "",
-    image: `${D}/cards/cover-esports.webp`,
+    image: `${D}/cards/event-esports.jpg`,
     rim: GOLD,
   },
 ]

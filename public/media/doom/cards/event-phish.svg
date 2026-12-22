@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#063d21" stop-opacity="0.95"/>
+      <stop offset="38%" stop-color="#071b13" stop-opacity="0.95"/>
+      <stop offset="78%" stop-color="#050608" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="redGlitch" cx="62%" cy="46%" r="34%">
+      <stop offset="0%" stop-color="#ff2e54" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#ff2e54" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="emeraldOrb" cx="46%" cy="42%" r="28%">
+      <stop offset="0%" stop-color="#00ff66" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#00ff66" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d7ffe8"/>
+      <stop offset="28%" stop-color="#3a5246"/>
+      <stop offset="60%" stop-color="#0c1511"/>
+      <stop offset="85%" stop-color="#00ff66"/>
+      <stop offset="100%" stop-color="#0a1610"/>
+    </linearGradient>
+    <linearGradient id="envGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00ff66" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#0b1f16" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ff2e54" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="fadeBottom" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050608" stop-opacity="0"/>
+      <stop offset="52%" stop-color="#050608" stop-opacity="0.18"/>
+      <stop offset="70%" stop-color="#050608" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#00ff66" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="1200" fill="#050608"/>
+  <rect width="900" height="1200" fill="url(#bgGlow)"/>
+  <rect width="900" height="820" fill="url(#grid)"/>
+  <rect width="900" height="1200" fill="url(#redGlitch)"/>
+  <rect width="900" height="1200" fill="url(#emeraldOrb)"/>
+
+  <!-- Radar scanning rings -->
+  <g fill="none" stroke-linecap="round" opacity="0.65">
+    <circle cx="450" cy="455" r="320" stroke="#00ff66" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="14 18"/>
+    <circle cx="450" cy="455" r="245" stroke="#00ff66" stroke-opacity="0.24" stroke-width="1.2"/>
+    <circle cx="450" cy="455" r="185" stroke="#ff2e54" stroke-opacity="0.26" stroke-width="1.5" stroke-dasharray="60 36 16 28"/>
+    <path d="M 450 110 L 450 155 M 450 755 L 450 795 M 115 455 L 155 455 M 745 455 L 785 455" stroke="#00ff66" stroke-opacity="0.38" stroke-width="2"/>
+  </g>
+
+  <!-- Sweeping radar cone -->
+  <path d="M 450 455 L 675 210 A 320 320 0 0 1 755 390 Z" fill="#00ff66" opacity="0.06"/>
+
+  <!-- Subtle glitch refraction bars -->
+  <g opacity="0.45">
+    <rect x="190" y="395" width="140" height="3" fill="#ff2e54"/>
+    <rect x="575" y="438" width="165" height="2" fill="#00ff66"/>
+    <rect x="235" y="518" width="110" height="2" fill="#00ff66"/>
+    <rect x="540" y="544" width="130" height="3" fill="#ff2e54"/>
+  </g>
+
+  <!-- Ambient bloom behind envelope -->
+  <rect x="275" y="370" width="350" height="225" rx="18" fill="#00ff66" opacity="0.16" filter="url(#softGlow)"/>
+
+  <!-- Shattered glass email envelope prism -->
+  <g transform="rotate(-7 450 475)">
+    <!-- Red chromatic offset ghost -->
+    <rect x="274" y="366" width="368" height="236" rx="16" fill="none" stroke="#ff2e54" stroke-opacity="0.5" stroke-width="2" transform="translate(8 -5)"/>
+    <!-- Main glass envelope -->
+    <rect x="266" y="366" width="368" height="236" rx="16" fill="url(#envGlass)" stroke="#00ff66" stroke-opacity="0.88" stroke-width="2.5" filter="url(#glow)"/>
+    <path d="M 272 374 L 450 508 L 628 374" fill="none" stroke="#a6ffd0" stroke-opacity="0.85" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 274 594 L 392 465 M 626 594 L 508 465" fill="none" stroke="#00ff66" stroke-opacity="0.32" stroke-width="1.5"/>
+    <!-- Inner fracture crack lines -->
+    <path d="M 450 508 L 432 544 L 462 572 L 448 602" fill="none" stroke="#ff2e54" stroke-opacity="0.72" stroke-width="2"/>
+    <path d="M 450 508 L 495 492 L 535 516" fill="none" stroke="#ff2e54" stroke-opacity="0.48" stroke-width="1.5"/>
+    <!-- Subtle warning emblem inside seal -->
+    <circle cx="450" cy="498" r="24" fill="#07120d" stroke="#ff2e54" stroke-width="2.5"/>
+    <path d="M 450 486 L 450 502" stroke="#ff5c7a" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="450" cy="511" r="2.8" fill="#ff5c7a"/>
+  </g>
+
+  <!-- Hanging metallic cyber line -->
+  <line x1="452" y1="0" x2="452" y2="290" stroke="#00ff66" stroke-opacity="0.85" stroke-width="3" filter="url(#glow)"/>
+  <line x1="452" y1="0" x2="452" y2="290" stroke="#e4fff0" stroke-opacity="0.9" stroke-width="1"/>
+
+  <!-- Cyber Fishhook -->
+  <g filter="url(#glow)">
+    <!-- Eye ring -->
+    <circle cx="452" cy="186" r="18" fill="#08140f" stroke="url(#metal)" stroke-width="7"/>
+    <!-- Shank & dramatic curve -->
+    <path d="M 452 204 L 452 388 C 452 465, 558 465, 558 378 C 558 340, 540 310, 514 288 L 536 332 L 516 320" fill="none" stroke="url(#metal)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Crisp inner highlight -->
+    <path d="M 449 208 L 449 385 C 449 456, 550 456, 550 378 C 550 344, 535 316, 516 294" fill="none" stroke="#c8ffe0" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating cyber particles -->
+  <g fill="#00ff66">
+    <circle cx="220" cy="285" r="3" opacity="0.8"/>
+    <circle cx="690" cy="312" r="2.5" opacity="0.7"/>
+    <circle cx="310" cy="215" r="2" opacity="0.6"/>
+    <circle cx="615" cy="240" r="3.5" opacity="0.75"/>
+    <circle cx="170" cy="480" r="2" opacity="0.5"/>
+    <circle cx="725" cy="520" r="2.5" opacity="0.6"/>
+    <circle cx="350" cy="645" r="2" opacity="0.45"/>
+    <circle cx="560" cy="630" r="2.5" opacity="0.5"/>
+  </g>
+  <g fill="#ff2e54">
+    <circle cx="635" cy="395" r="3" opacity="0.8"/>
+    <circle cx="255" cy="530" r="2.5" opacity="0.65"/>
+    <circle cx="505" cy="340" r="2" opacity="0.75"/>
+  </g>
+
+  <!-- Seamless obsidian bottom fade for card title overlay -->
+  <rect width="900" height="1200" fill="url(#fadeBottom)"/>
+</svg>

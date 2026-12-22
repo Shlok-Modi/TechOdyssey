@@ -177,6 +177,7 @@
   perspective: 800px;
 }
 .lx-title-word { display: inline-flex; overflow: hidden; padding: 0.04em 0; }
+.lx-title-version .lx-char { color: rgb(var(--lx-gold)); }
 .lx-char {
   display: inline-block; transform-origin: 50% 100%; color: #efede8;
 }
@@ -459,7 +460,7 @@ a.lx-arena-link:hover { background: var(--rim); color: #050608; }
   .lx-act-2 { height: 380vh; }
   .lx-act-3 { height: 720vh; }
   .lx-act-4 { height: 280vh; }
-  .lx-hero-title { flex-direction: column; font-size: clamp(3.6rem, 22vw, 8rem); }
+  .lx-hero-title { flex-direction: column; font-size: clamp(3.4rem, 19vw, 7.2rem); }
   .lx-hero-sub { font-size: 0.64rem; letter-spacing: 0.22em; }
   .lx-hero-eyebrow { letter-spacing: 0.3em; font-size: 0.82rem; }
   .lx-rift-cards { flex-direction: column; gap: 0.8rem; }
@@ -527,6 +528,49 @@ a.lx-arena-link:hover { background: var(--rim); color: #050608; }
   .lx-drag-hint { display: none; }
   .lx-summit { gap: 3rem; }
   .lx-cta-glow, .lx-dial-ticks, .lx-audio-bars span { animation: none !important; }
+}
+
+/* ----------------------------- sponsors ---------------------------- */
+.lx-sponsors {
+  position: relative; z-index: 10; background: #050608;
+  padding: clamp(3rem, 7vh, 4.5rem) clamp(1.25rem, 6vw, 7rem);
+  border-top: 1px solid rgb(var(--lx-gold) / 0.2);
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+}
+.lx-sponsors-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1.75rem 3rem;
+}
+.lx-sponsors-copy { max-width: 38rem; }
+.lx-sponsors-copy h2 {
+  margin-top: 0.9rem;
+  font: 800 clamp(2rem, 4.4vw, 3.6rem)/0.98 var(--lx-poster);
+  letter-spacing: 0.01em; text-transform: uppercase; color: #f2f4f2;
+}
+.lx-sponsors-copy p:not(.lx-label) {
+  margin-top: 0.85rem; font-size: 0.98rem; line-height: 1.65; color: rgb(255 255 255 / 0.66);
+}
+.lx-sponsors-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.85rem; }
+.lx-sponsors-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem;
+  min-height: 3.4rem; padding: 0 1.8rem;
+  font: 700 0.76rem/1 var(--lx-mono); letter-spacing: 0.22em; text-transform: uppercase;
+  text-decoration: none; color: #050608; background: rgb(var(--lx-gold));
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  transition: filter 0.2s, transform 0.2s;
+}
+.lx-sponsors-cta:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.lx-sponsors-mail {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 36px;
+  font: 500 0.68rem/1 var(--lx-mono); letter-spacing: 0.14em; color: rgb(255 255 255 / 0.72);
+  text-decoration: none; border-bottom: 1px solid rgb(var(--lx-gold) / 0.45);
+  transition: color 0.2s, border-color 0.2s;
+}
+.lx-sponsors-mail:hover { color: rgb(var(--lx-gold)); border-color: rgb(var(--lx-gold)); }
+@media (max-width: 640px) {
+  .lx-sponsors { padding-block: 2.25rem 1.75rem; }
+  .lx-sponsors-actions { width: 100%; }
+  .lx-sponsors-cta { width: 100%; }
 }
 
 /* ----------------------------- countdown --------------------------- */
@@ -606,7 +650,7 @@ a.lx-arena-link:hover { background: var(--rim); color: #050608; }
 .lx-legal-social a:hover { color: rgb(var(--lx-gold)); }
 /* keep content clear of the rails on desktop */
 @media (min-width: 821px) {
-  .lx-sticky, .lx-schedule, .lx-countdown, .lx-legal {
+  .lx-sticky, .lx-schedule, .lx-sponsors, .lx-countdown, .lx-legal {
     padding-left: max(clamp(1.25rem, 6vw, 7rem), 6.25rem);
     padding-right: max(clamp(1.25rem, 6vw, 7rem), 5rem);
   }

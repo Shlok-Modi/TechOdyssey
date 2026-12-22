@@ -89,7 +89,7 @@ export default function NotFoundPage() {
     document.documentElement.classList.add("ap-root")
     window.scrollTo(0, 0)
     const prevTitle = document.title
-    document.title = "404 · Reality Not Found · Tech Odyssey 2027"
+    document.title = "404 · Reality Not Found · Tech Odyssey 3.0"
     return () => {
       document.documentElement.classList.remove("ap-root")
       document.title = prevTitle
@@ -374,7 +374,7 @@ export default function NotFoundPage() {
       <span className="nf-reticle br" aria-hidden="true" />
 
       <header className="nf-bar">
-        <Link to="/" className="nf-brand" aria-label="Back to Tech Odyssey">
+        <Link to="/" className="nf-brand" aria-label="Back to Tech Odyssey 3.0">
           <img src="/logo.png" alt="" width={40} height={40} />
           <span>UPVISION</span>
         </Link>
@@ -462,7 +462,7 @@ export default function NotFoundPage() {
         </div>
         <div className="nf-links">
           <Link to="/contact">Report breach</Link>
-          <span>TECH ODYSSEY 2027</span>
+          <span>TECH ODYSSEY 3.0</span>
         </div>
       </footer>
     </div>

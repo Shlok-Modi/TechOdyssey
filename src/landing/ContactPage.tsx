@@ -29,7 +29,7 @@ export default function ContactPage() {
     document.documentElement.classList.add("ap-root")
     window.scrollTo(0, 0)
     const prev = document.title
-    document.title = "Contact · Tech Odyssey 2027"
+    document.title = "Contact · Tech Odyssey 3.0"
     return () => {
       document.documentElement.classList.remove("ap-root")
       document.title = prev
@@ -38,7 +38,7 @@ export default function ContactPage() {
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const subject = `Tech Odyssey 2027 · ${topic} — ${name.trim()}`
+    const subject = `Tech Odyssey 3.0 · ${topic} — ${name.trim()}`
     const body = [
       `Name: ${name.trim()}`,
       `Email: ${email.trim()}`,
@@ -65,7 +65,7 @@ export default function ContactPage() {
   return (
     <div className="ap ct" style={{ "--rim": "#00ff66" } as React.CSSProperties}>
       <header className="ap-bar">
-        <Link to="/" className="ap-brand" aria-label="Back to Tech Odyssey">
+        <Link to="/" className="ap-brand" aria-label="Back to Tech Odyssey 3.0">
           <img src="/logo.png" alt="" width={40} height={40} />
           <span>UPVISION</span>
         </Link>
@@ -77,7 +77,7 @@ export default function ContactPage() {
       <section className="ap-hero">
         <div className="ap-hero-fade" aria-hidden="true" />
         <div className="ap-hero-copy ct-hero-copy">
-          <p className="ap-kicker">TECH ODYSSEY 2027 · COMMS</p>
+          <p className="ap-kicker">TECH ODYSSEY 3.0 · COMMS</p>
           <h1>Contact us</h1>
           <p className="ap-lead">
             Questions about arenas, registration, sponsorships, or campus logistics? Reach out to the UpVision

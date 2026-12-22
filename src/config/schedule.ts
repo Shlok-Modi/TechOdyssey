@@ -9,7 +9,7 @@ export type ScheduleEvent = {
 export type ScheduleDay = { day: number; weekday: string; theme: string; events: ScheduleEvent[] }
 
 export const FESTIVAL_OVERVIEW =
-  "Tech Odyssey brings together students, industry professionals, and academicians to celebrate innovation, technology, and collaboration. Across six days, a mix of technical and non-technical events is designed to enhance learning, showcase talent, and foster creativity."
+  "Tech Odyssey 3.0 brings together students, industry professionals, and academicians to celebrate innovation, technology, and collaboration. Across six days, a mix of technical and non-technical events is designed to enhance learning, showcase talent, and foster creativity."
 
 export const schedule: ScheduleDay[] = [
   {
@@ -148,6 +148,16 @@ export const schedule: ScheduleDay[] = [
         name: "Prize Distribution & Closing Ceremony",
         description:
           "Felicitation of winners followed by closing remarks from faculty and coordinators. Ends with a special dinner.",
+      },
+      {
+        name: "Mini Concert",
+        description:
+          "An electrifying live music session bringing the campus together to celebrate the grand finale of Tech Odyssey 3.0.",
+      },
+      {
+        name: "DJ Night",
+        description:
+          "Close out the festival on the dance floor with high-energy beats, lights, and an unforgettable finale night.",
       },
     ],
   },
